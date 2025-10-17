@@ -1,25 +1,34 @@
-import logo from './logo.svg';
-import './App.css';
+import React from "react";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+import Authform from "./components/Authform";
+import EmployerPost from "./components/EmployerPost";
+import ApplicantJobs from "./components/Applicantjobs";
+import ProjectRoute from "./components/ProjectRoute";
+import "./App.css";
 
-function App() {
+
+export default function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<Authform />} />
+        <Route
+          path="/employer"
+          element={
+            <ProjectRoute allow="employer">
+              <EmployerPost />
+            </ProjectRoute>
+          }
+        />
+        <Route
+          path="/applicant"
+          element={
+            <ProjectRoute allow="applicant">
+              <ApplicantJobs />
+            </ProjectRoute>
+          }
+        />
+      </Routes>
+    </BrowserRouter>
   );
 }
-
-export default App;
